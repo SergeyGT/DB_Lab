@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f4">
+  <title>Гильдия — игровые сообщества</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Гильдия — на главную"><span class="brand-mark">G</span><span>гильдия<span class="brand-dot">.</span></span></a>
+    <div class="topbar-note"><span class="live-dot"></span> Место встречи игроков</div>
+    <button class="button button-primary top-create" id="open-create">＋ Создать сообщество</button>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <h1>Игровые сообщества</h1>
+      <p>Находите игроков, создавайте сообщества и планируйте совместные игры.</p>
+      <p class="intro-count"><strong id="hero-count">—</strong> сообществ в каталоге</p>
+    </section>
+
+    <section class="directory">
+      <div class="section-heading">
+        <div><h2>Каталог</h2></div>
+        <div class="result-count" id="result-count">Загружаем…</div>
+      </div>
+
+      <form class="filters" id="filter-form">
+        <div class="filter-top">
+          <label class="search-box"><span class="search-icon">⌕</span><input name="title" placeholder="Название сообщества" autocomplete="off"></label>
+          <label class="search-box"><span class="search-icon">⌕</span><input name="game" placeholder="Игра" autocomplete="off"></label>
+          <label class="search-box"><span class="search-icon">⌕</span><input name="author" placeholder="Автор" autocomplete="off"></label>
+          <button type="submit" class="button button-filter">Найти <span>→</span></button>
+        </div>
+        <div class="filter-bottom">
+          <div class="range-filter"><span class="filter-label">УЧАСТНИКИ</span><input name="minMembers" type="number" min="0" placeholder="от"><span class="range-dash">—</span><input name="maxMembers" type="number" min="0" placeholder="до"></div>
+          <div class="range-filter"><span class="filter-label">СООБЩЕНИЯ</span><input name="minPosts" type="number" min="0" placeholder="от"><span class="range-dash">—</span><input name="maxPosts" type="number" min="0" placeholder="до"></div>
+          <div class="sort-controls">
+            <label class="sort-label" for="sort">СОРТИРОВАТЬ</label>
+            <select id="sort" name="sort"><option value="title">По названию</option><option value="game">По игре</option><option value="author">По автору</option><option value="memberCount">По участникам</option><option value="postCount">По сообщениям</option></select>
+            <button type="button" class="sort-direction" id="sort-direction" aria-label="Изменить направление сортировки">↑</button>
+            <input type="hidden" name="direction" value="asc">
+          </div>
+          <button type="button" class="reset-button" id="reset-filters">Сбросить фильтры <span>↺</span></button>
+        </div>
+      </form>
+
+      <div class="active-filters" id="active-filters"></div>
+      <div class="community-grid" id="community-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>Ничего не найдено</h3><p>Попробуй изменить фильтры или создать новое сообщество.</p></div>
+      <div class="error-state" id="error-state" hidden></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="/"><span class="brand-mark">G</span><span>гильдия<span class="brand-dot">.</span></span></a><span>Находи своих. Играй вместе.</span><span class="footer-year">© 2026</span></footer>
+
+  <dialog id="create-dialog">
+    <form id="create-form" class="create-form">
+      <div class="dialog-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> <span id="dialog-eyebrow">НОВЫЕ ЗНАКОМСТВА</span></div><h2 id="dialog-title">Создать <span>сообщество</span></h2></div><button type="button" class="close-dialog" id="close-create" aria-label="Закрыть">×</button></div>
+      <input type="hidden" name="id">
+      <label>Название сообщества<input name="title" required maxlength="80" placeholder="Например, Ночной рейд"></label>
+      <label>Игра<input name="game" required maxlength="60" placeholder="Например, Baldur's Gate 3"></label>
+      <label>Автор<input name="author" required maxlength="40" placeholder="Как тебя зовут?"></label>
+      <label>Описание<textarea name="description" required maxlength="240" rows="3" placeholder="Расскажи, кого ищете и чем занимаетесь"></textarea></label>
+      <div class="number-row"><label>Участники<input name="memberCount" required type="number" min="0" value="1"></label><label>Сообщения<input name="postCount" required type="number" min="0" value="0"></label></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="button button-primary submit-create" type="submit"><span id="submit-label">Создать сообщество</span><span>→</span></button>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  mongodb:
+    image: mongo:8
+    container_name: game-forums-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - game-forums-data:/data/db
+
+volumes:
+  game-forums-data:
